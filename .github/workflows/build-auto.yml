@@ -69,9 +69,11 @@ jobs:
           cmake -S /tmp/dwarves -B /tmp/dwarves/build -DCMAKE_BUILD_TYPE=Release
           cmake --build /tmp/dwarves/build -j"$(nproc)"
           sudo cmake --install /tmp/dwarves/build
+          echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/local-dwarves.conf
           sudo ldconfig
+          echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
           pahole --version
-
+   
       - name: Resolve and verify kernel commit
         env:
           BR: ${{ github.event.inputs.kbranch }}
