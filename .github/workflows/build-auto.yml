@@ -42,6 +42,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    env:
+      LD_LIBRARY_PATH: /usr/local/lib
     steps:
       - name: Checkout repo (needed for packaging/ templates)
         uses: actions/checkout@v4
@@ -71,7 +73,8 @@ jobs:
           sudo cmake --install /tmp/dwarves/build
           echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/local-dwarves.conf
           sudo ldconfig
-          echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          export LD_LIBRARY_PATH="/usr/local/lib:${LD_LIBRARY_PATH:-}"
+          ldconfig -p | grep libdwarves_emit.so.1
           pahole --version
    
       - name: Resolve and verify kernel commit
