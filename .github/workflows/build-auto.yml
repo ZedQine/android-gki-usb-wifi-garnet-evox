@@ -64,14 +64,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison flex libssl-dev libelf-dev \
-          lz4 cpio kmod git curl zip file cmake libdw-dev zlib1g-dev pkg-config
-          git clone --depth 1 --branch v1.27 https://github.com/acmel/dwarves.git /tmp/dwarves
-          cmake -S /tmp/dwarves -B /tmp/dwarves/build -DCMAKE_BUILD_TYPE=Release
-          cmake --build /tmp/dwarves/build -j"$(nproc)"
-          sudo cmake --install /tmp/dwarves/build
-          echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/local-dwarves.conf
-          sudo ldconfig
-          echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          lz4 cpio kmod git curl zip file dwarves
           pahole --version
    
       - name: Resolve and verify kernel commit
